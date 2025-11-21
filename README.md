@@ -1,0 +1,2 @@
+# studdy-buddy
+hello

@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.example.studdybuddy" >
+
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="18" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@drawable/logodraft1"
+        android:label="@string/app_name"
+        android:roundIcon="@drawable/logodraft1"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.StuddyBuddy">
+
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="com.example.studdybuddy.studyGroup"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths"></meta-data>
+        </provider>
+
+        <activity
+            android:name=".addInvitation"
+            android:exported="false" />
+        <activity
+            android:name=".post_question"
+            android:exported="false" />
+        <activity
+            android:name=".selected_course"
+            android:exported="true" />
+        <activity
+            android:name=".studyGroup.CreateMeetingActivity"
+            android:exported="false" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="com.example.studdybuddy.studyGroup"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <activity
+            android:name=".NotificationsActivity"
+            android:exported="false" />
+        <!--
+             TODO: Before you run your application, you need a Google Maps API key.
+
+             To get one, follow the directions here:
+
+                https://developers.google.com/maps/documentation/android-sdk/get-api-key
+
+             Once you have your API key (it starts with "AIza"), define a new property in your
+             project's local.properties file (e.g. MAPS_API_KEY=Aiza...), and replace the
+             "YOUR_API_KEY" string in this file with "${MAPS_API_KEY}".
+        -->
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="AIzaSyCWx9C4cc4nAlAKNN7GBYogltoWaWZI2Jw" />
+        <meta-data
+            android:name="com.google.android.gms.version"
+            android:value="@integer/google_play_services_version" />
+
+        <activity
+            android:name=".MapsActivity"
+            android:exported="false"
+            android:label="@string/title_activity_maps" />
+        <activity
+            android:name=".SetLocationOnMap"
+            android:exported="false" />
+        <activity
+            android:name=".ChooseProfilePicture"
+            android:exported="false" />
+        <activity
+            android:name=".New.JoinCourse"
+            android:exported="false"
+            android:parentActivityName=".HomeScreen.HomeScreenActivity" />
+        <activity
+            android:name=".New.NewCourse"
+            android:exported="false"
+            android:parentActivityName=".HomeScreen.HomeScreenActivity" />
+        <activity
+            android:name=".New.JoinChat"
+            android:exported="false"
+            android:parentActivityName=".HomeScreen.HomeScreenActivity" />
+        <activity
+            android:name=".New.NewChat"
+            android:exported="false"
+            android:parentActivityName=".HomeScreen.HomeScreenActivity" />
+        <activity
+            android:name=".Account_Settings"
+            android:exported="false" />
+        <activity
+            android:name=".ListViewCheckBox"
+            android:exported="false" />
+        <activity
+            android:name=".studyGroup.MainGroupActivity"
+            android:exported="true" />
+        <activity
+            android:name=".JoinGroupActivity"
+            android:exported="true" />
+        <activity
+            android:name=".JoinCourseActivity"
+            android:exported="true">
+
+            <!-- <intent-filter> -->
+            <!-- <action android:name="android.intent.action.MAIN" /> -->
+
+
+            <!-- <category android:name="android.intent.category.LAUNCHER" /> -->
+            <!-- </intent-filter> -->
+        </activity>
+        <activity
+            android:name=".HomeScreen.HomeScreenActivity"
+            android:exported="false" />
+        <activity
+            android:name=".MainActivity"
+            android:exported="true" >
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".PushNotificationService"
+            android:exported="false" >
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+    </application>
+
+</manifest>
